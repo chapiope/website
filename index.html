@@ -1,25 +1,22 @@
-<!doctype html>
-<html lang="ja">
+<!DOCTYPE html>
+<html>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"
-      rel="stylesheet"
-    />
-<script src="index.js" defer>
+<meta charset="UTF-8">
+<!--グーグルフォントからNOTOSANSをダウンロード-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!--CSSの設定-->
+<script src="index.js" async>
 </script>
-<link rel="stylesheet" href="index.css" />
+<link rel="stylesheet" href="index.css">
 <title>chapiopeのウェブサイト</title>
 </head>
 <body>
 <header>
-<div class="header-logo selected">
+<p class="selected">
 <a href="index.html">chapiope log</a>
-</div>
-<nav>
+</p>
 <ul>
 <li>
 <a href="2026/2026.html">2026</a>
@@ -34,7 +31,6 @@
 <a href="sample/sample.html">sample</a>
 </li>
 </ul>
-</nav>
 </header>
 <main id="posts-container">
 <!-- 投稿データがJavaScriptによってここに動的に追加されます -->
@@ -43,7 +39,8 @@
 </div>
 </main>
 <footer>
-<p>© chapiope</p>
+<div class="discribe">
+</div>
 </footer>
 </body>
 </html>
