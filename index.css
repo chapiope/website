@@ -27,8 +27,12 @@ header {
 header li {
     list-style-type: none;
     float: left;
-    margin-left: 25px;
+    margin-left: 50px;
     font-size: 75%; 
+}
+
+ul {
+    padding: 0;
 }
 
 .selected  {
