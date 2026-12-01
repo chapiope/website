@@ -25,8 +25,8 @@ let initFadeIn = function () {
   });
 };
 
-// 初回呼び出し（静的HTMLページなどでDOMContentLoaded時にアニメーションを適用するため）
-document.addEventListener('DOMContentLoaded', initFadeIn);
+// 過去の静的HTMLページのため、ロード完了を待たずに即時実行します（asyncスクリプト対策）
+initFadeIn();
 
 
 // ===== GitHub Issues からの動的投稿ロード (2027年版) =====
@@ -97,21 +97,14 @@ document.addEventListener('DOMContentLoaded', async function () {
         plainText = plainText.substring(0, 150) + '...';
       }
 
-      // 3. リンク先 (続きを読む) の設定
-      // 本文に [続きを読む](url) などのリンクがあればそれを最優先で使用し、
-      // なければ GitHub Issue 自体のWebページ(issue.html_url)にリンクします
-      const readMoreMatch = body.match(/\[続きを読む\]\((.*?)\)/i);
-      const readMoreUrl = readMoreMatch ? readMoreMatch[1] : issue.html_url;
-      const isExternalLink = readMoreUrl === issue.html_url;
-
-      // 4. 日付の整形
+      // 3. 日付の整形
       const createdAt = new Date(issue.created_at);
       const year = createdAt.getFullYear();
       const month = String(createdAt.getMonth() + 1).padStart(2, '0');
       const day = String(createdAt.getDate()).padStart(2, '0');
       const formattedDate = `${year}/${month}/${day}`;
 
-      // 5. 投稿HTML要素（元のスタイル崩れのない構造）の作成
+      // 4. 投稿HTML要素（元のスタイル崩れのない構造）の作成
       const article = document.createElement('div');
       article.className = 'post post-out anim';
 
@@ -127,22 +120,15 @@ document.addEventListener('DOMContentLoaded', async function () {
           ></iframe>
         `;
       } else if (imageUrl) {
-        // 画像がある場合
-        mediaHtml = `
-          <a href="${readMoreUrl}" ${isExternalLink ? 'target="_blank"' : ''}>
-            <img src="${imageUrl}" width="100%" alt="サムネイル" />
-          </a>
-        `;
+        // 画像がある場合（リンクなしの単純表示）
+        mediaHtml = `<img src="${imageUrl}" width="100%" alt="サムネイル" />`;
       }
-
-      // 本文の末尾に「続きを読む」を挿入
-      const readMoreLinkHtml = `<a href="${readMoreUrl}" ${isExternalLink ? 'target="_blank"' : ''}> 続きを読む</a>`;
 
       article.innerHTML = `
         <h1>${displayTitle}${subtitle}</h1>
         ${mediaHtml}
-        <p>${plainText || '本文はありません。'}${readMoreLinkHtml}</p>
-        <p class="date">vol.${issue.number} ${formattedDate}</p>
+        <p>${plainText || '本文はありません。'}</p>
+        <p class="date">${formattedDate}</p>
       `;
 
       postsContainer.appendChild(article);
