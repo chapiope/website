@@ -30,15 +30,16 @@ initFadeIn();
 
 
 // ===== GitHub Issues からの動的投稿ロード (2027年版) =====
-// スマホや低速回線でのDOMパース未完了エラー（null）を防ぐため、必ずDOMContentLoaded後に実行します
-document.addEventListener('DOMContentLoaded', async function () {
+// ロードタイミングの競合（すでにDOMContentLoadedが終わっているケース）を防ぐため、
+// 関数化して状態チェック（ReadyState）を行って実行します
+const loadGitHubIssues = async function () {
   const postsContainer = document.getElementById('posts-container');
   if (!postsContainer) return;
 
   // --- 設定項目（ユーザーのGitHub環境に合わせて変更してください） ---
   const CONFIG = {
     owner: 'chapiope',       // GitHubのユーザー名（アカウント名）
-    repo: 'website',            // リポジトリ名
+    repo: 'OOP',            // リポジトリ名
     perPage: 10,            // 1ページあたりに表示する投稿件数
   };
 
@@ -62,7 +63,6 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     issues.forEach(issue => {
       // 1. タイトルのパース
-      // 例：「忘れるための手続き（それと映画と）」というタイトルから（サブタイトル）を分ける
       const titleText = issue.title;
       let displayTitle = titleText;
       let subtitle = '';
@@ -70,29 +70,24 @@ document.addEventListener('DOMContentLoaded', async function () {
       const subtitleMatch = titleText.match(/(.+?)[（(](.+?)[）)]$/);
       if (subtitleMatch) {
         displayTitle = subtitleMatch[1];
-        subtitle = `<span>(${subtitleMatch[2]})</span>`; // 全角カッコから半角カッコに変更（元のデザインに統一）
+        subtitle = `<span>(${subtitleMatch[2]})</span>`;
       }
 
       // 2. 本文（Markdown）のパースと各種メディアの抽出
       const body = issue.body || '';
-      
-      // 画像 (Markdown 形式: `![alt](url)`) を抽出
       const imgMatch = body.match(/!\[.*?\]\((.*?)\)/);
       const imageUrl = imgMatch ? imgMatch[1] : null;
 
-      // iframe (YouTube や Google Drive動画など) の埋め込みを抽出
       const iframeMatch = body.match(/<iframe.*?src=["'](.*?)["'].*?>.*?<\/iframe>/i);
       const iframeUrl = iframeMatch ? iframeMatch[1] : null;
 
-      // 本文から画像記法、iframeタグなどを除外して、綺麗なプレーンテキストを抽出する
       let plainText = body
-        .replace(/!\[.*?\]\(.*?\)/g, '')                         // 画像マークダウンの削除
-        .replace(/<iframe.*?<\/iframe>/gi, '')                     // iframeタグの削除
-        .replace(/\[(.*?)\]\((.*?)\)/g, '$1')                      // リンクをプレーンテキストに
-        .replace(/[*_#`\-|>]/g, '')                               // 簡易マークダウン記号の削除
+        .replace(/!\[.*?\]\(.*?\)/g, '')
+        .replace(/<iframe.*?<\/iframe>/gi, '')
+        .replace(/\[(.*?)\]\((.*?)\)/g, '$1')
+        .replace(/[*_#`\-|>]/g, '')
         .trim();
 
-      // 本文の冒頭150文字を抜粋
       if (plainText.length > 150) {
         plainText = plainText.substring(0, 150) + '...';
       }
@@ -104,13 +99,12 @@ document.addEventListener('DOMContentLoaded', async function () {
       const day = String(createdAt.getDate()).padStart(2, '0');
       const formattedDate = `${year}/${month}/${day}`;
 
-      // 4. 投稿HTML要素（元のスタイル崩れのない構造）の作成
+      // 4. 投稿HTML要素の作成
       const article = document.createElement('div');
       article.className = 'post post-out anim';
 
       let mediaHtml = '';
       if (iframeUrl) {
-        // iframe動画がある場合
         mediaHtml = `
           <iframe
             src="${iframeUrl}"
@@ -120,7 +114,6 @@ document.addEventListener('DOMContentLoaded', async function () {
           ></iframe>
         `;
       } else if (imageUrl) {
-        // 画像がある場合（リンクなしの単純表示）
         mediaHtml = `<img src="${imageUrl}" width="100%" alt="サムネイル" />`;
       }
 
@@ -141,7 +134,14 @@ document.addEventListener('DOMContentLoaded', async function () {
     console.error('Error fetching posts:', error);
     postsContainer.innerHTML = '<div style="text-align: center; padding: 40px; color: red; font-size: 15px;">投稿の読み込みに失敗しました。</div>';
   }
-});
+};
+
+// --- ロード制御：すでにHTMLパースが終わっている場合は即実行、まだならイベントを待つ ---
+if (document.readyState !== 'loading') {
+  loadGitHubIssues();
+} else {
+  document.addEventListener('DOMContentLoaded', loadGitHubIssues);
+}
 
 
 // ===== モーダル（このページに存在する場合のみ動作） =====
