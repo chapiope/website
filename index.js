@@ -39,7 +39,7 @@ const loadGitHubIssues = async function () {
   // --- 設定項目（ユーザーのGitHub環境に合わせて変更してください） ---
   const CONFIG = {
     owner: 'chapiope',       // GitHubのユーザー名（アカウント名）
-    repo: 'OOP',            // リポジトリ名
+    repo: 'website',            // リポジトリ名
     perPage: 10,            // 1ページあたりに表示する投稿件数
   };
 
