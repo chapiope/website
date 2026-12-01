@@ -30,7 +30,8 @@ document.addEventListener('DOMContentLoaded', initFadeIn);
 
 
 // ===== GitHub Issues からの動的投稿ロード (2027年版) =====
-(async function () {
+// スマホや低速回線でのDOMパース未完了エラー（null）を防ぐため、必ずDOMContentLoaded後に実行します
+document.addEventListener('DOMContentLoaded', async function () {
   const postsContainer = document.getElementById('posts-container');
   if (!postsContainer) return;
 
@@ -69,7 +70,7 @@ document.addEventListener('DOMContentLoaded', initFadeIn);
       const subtitleMatch = titleText.match(/(.+?)[（(](.+?)[）)]$/);
       if (subtitleMatch) {
         displayTitle = subtitleMatch[1];
-        subtitle = `<span>（${subtitleMatch[2]}）</span>`;
+        subtitle = `<span>(${subtitleMatch[2]})</span>`; // 全角カッコから半角カッコに変更（元のデザインに統一）
       }
 
       // 2. 本文（Markdown）のパースと各種メディアの抽出
@@ -98,7 +99,7 @@ document.addEventListener('DOMContentLoaded', initFadeIn);
 
       // 3. リンク先 (続きを読む) の設定
       // 本文に [続きを読む](url) などのリンクがあればそれを最優先で使用し、
-      // なければ GitHub Issue 自体のWebページ(issue.html_url)にリンク（別窓）します
+      // なければ GitHub Issue 自体のWebページ(issue.html_url)にリンクします
       const readMoreMatch = body.match(/\[続きを読む\]\((.*?)\)/i);
       const readMoreUrl = readMoreMatch ? readMoreMatch[1] : issue.html_url;
       const isExternalLink = readMoreUrl === issue.html_url;
@@ -110,8 +111,8 @@ document.addEventListener('DOMContentLoaded', initFadeIn);
       const day = String(createdAt.getDate()).padStart(2, '0');
       const formattedDate = `${year}/${month}/${day}`;
 
-      // 5. 投稿HTML要素の作成
-      const article = document.createElement('article');
+      // 5. 投稿HTML要素（元のスタイル崩れのない構造）の作成
+      const article = document.createElement('div');
       article.className = 'post post-out anim';
 
       let mediaHtml = '';
@@ -121,7 +122,7 @@ document.addEventListener('DOMContentLoaded', initFadeIn);
           <iframe
             src="${iframeUrl}"
             width="100%"
-            height="400"
+            height="640px"
             title="動画"
           ></iframe>
         `;
@@ -129,21 +130,19 @@ document.addEventListener('DOMContentLoaded', initFadeIn);
         // 画像がある場合
         mediaHtml = `
           <a href="${readMoreUrl}" ${isExternalLink ? 'target="_blank"' : ''}>
-            <img src="${imageUrl}" alt="サムネイル" />
+            <img src="${imageUrl}" width="100%" alt="サムネイル" />
           </a>
         `;
       }
 
+      // 本文の末尾に「続きを読む」を挿入
+      const readMoreLinkHtml = `<a href="${readMoreUrl}" ${isExternalLink ? 'target="_blank"' : ''}> 続きを読む</a>`;
+
       article.innerHTML = `
-        <h2>
-          <a href="${readMoreUrl}" ${isExternalLink ? 'target="_blank"' : ''}>${displayTitle}${subtitle}</a>
-        </h2>
+        <h1>${displayTitle}${subtitle}</h1>
         ${mediaHtml}
-        <p>${plainText || '本文はありません。'}</p>
-        <p class="post-footer">
-          <a href="${readMoreUrl}" ${isExternalLink ? 'target="_blank"' : ''}>続きを読む</a>
-          <span class="date">vol.${issue.number} · ${formattedDate}</span>
-        </p>
+        <p>${plainText || '本文はありません。'}${readMoreLinkHtml}</p>
+        <p class="date">vol.${issue.number} ${formattedDate}</p>
       `;
 
       postsContainer.appendChild(article);
@@ -156,7 +155,7 @@ document.addEventListener('DOMContentLoaded', initFadeIn);
     console.error('Error fetching posts:', error);
     postsContainer.innerHTML = '<div style="text-align: center; padding: 40px; color: red; font-size: 15px;">投稿の読み込みに失敗しました。</div>';
   }
-})();
+});
 
 
 // ===== モーダル（このページに存在する場合のみ動作） =====
@@ -164,7 +163,7 @@ document.addEventListener('DOMContentLoaded', initFadeIn);
   /**
    * モーダルをセットアップする
    * @param {string} btnSelector    - 開くボタンのセレクタ
-   * @param {string} modalSelector  - モーダル本体のセレクタ
+   * @param {string} modalSelector  - モーダル本体 of selectors
    * @param {string} closeBtnSelector - 閉じるボタンのセレクタ
    * @param {Element} overlay       - オーバーレイ要素
    */
