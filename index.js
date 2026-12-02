@@ -183,3 +183,19 @@ if (document.readyState !== 'loading') {
   setupModal('.btn-1', '.modal-1', '.close-1', overlay);
   setupModal('.btn-2', '.modal-2', '.close-2', overlay);
 })();
+
+document.addEventListener("DOMContentLoaded", () => {
+  const target = document.getElementById("header");
+  if (!target) return;
+
+  target.innerHTML = `
+    <header>
+        <p class="selected"><a href="https://chapiope.github.io/website/index.html">N E W</a></p>
+        <ul>
+          <li><a href="https://chapiope.github.io/website/2026/2026.html">2026</a></li>
+          <li><a href="https://chapiope.github.io/website/2025/2025.html">2025</a></li>
+          <li><a href="https://chapiope.github.io/website/2024/2024.html">2024</a></li>
+        </ul>
+    </header>
+  `;
+});
