@@ -8,10 +8,11 @@ function renderHeader() {
   if (!headerTarget) return;
 
   const path = window.location.pathname;
-  const is2026 = path.includes('/2026/') || path.includes('2026.html') || path.includes('blog2026');
+  const is2027 = path.includes('/2027/') || path.includes('2027.html') || path.includes('blog2027');
+  const is2026 = path.includes('/2026/') || path.includes('2026.html');
   const is2025 = path.includes('/2025/') || path.includes('2025.html');
   const is2024 = path.includes('/2024/') || path.includes('2024.html');
-  const isNew = !is2026 && !is2025 && !is2024;
+  const isNew = !is2027 && !is2026 && !is2025 && !is2024;
 
   headerTarget.innerHTML = `
     <header>
