@@ -17,6 +17,7 @@ function renderHeader() {
     <header>
         <p class="${isNew ? 'selected' : ''}"><a href="https://chapiope.github.io/website/index.html">N E W</a></p>
         <ul>
+          <li class="${is2027 ? 'selected' : ''}"><a href="https://chapiope.github.io/website/2027/2027.html">2027</a></li>
           <li class="${is2026 ? 'selected' : ''}"><a href="https://chapiope.github.io/website/2026/2026.html">2026</a></li>
           <li class="${is2025 ? 'selected' : ''}"><a href="https://chapiope.github.io/website/2025/2025.html">2025</a></li>
           <li class="${is2024 ? 'selected' : ''}"><a href="https://chapiope.github.io/website/2024/2024.html">2024</a></li>
