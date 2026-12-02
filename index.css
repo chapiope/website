@@ -1,16 +1,17 @@
-span {
-    font-size: 80%;
-}
-
 * { /*全てに適用*/
     font-family: "Noto Sans JP";
     text-decoration: none;
+}
+
+span {
+    font-size: 80%;
 }
 
 body {
     margin: 0;
 }
     
+
 
 /* 全ページヘッダーに適用 */
 header {
@@ -78,8 +79,6 @@ main {
     letter-spacing: 0.05em;
 }
 
-
-
 .date {
     text-align: right;
     font-size: 80%;
@@ -109,12 +108,12 @@ main {
     font-size: 30px;
 }
 
-.mb5 {
-    margin-bottom: 5em;
+.mb5, .mb6 {
+    margin-bottom: 6em;
 }
 
-.mb3 {
-    margin-bottom: 5em;
+.mb3, .mb2 {
+    margin-bottom: 2em;
 }
 
 
@@ -234,7 +233,6 @@ main {
     opacity: 1;
     visibility: visible;
 }
-
 
 .modal-title {
     font-size: 50px;
