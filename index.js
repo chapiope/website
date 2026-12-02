@@ -117,32 +117,32 @@ async function loadGitHubIssues() {
         .replace(/<iframe.*?<\/iframe>/gi, '')
         .trim();
 
-      // リンクの二重置換・タグ破壊を防ぐためのプレースホルダー方式
-      const linkList = [];
+      // Markdownの装飾記号を除去（URL変換前に実施）
+      text = text.replace(/[*#`|>]/g, '');
 
-      // [リンク文字](URL) を一時トークンに退避
+      // リンクの二重置換を防ぐためのプレースホルダー方式
+      const links = [];
+
+      // [リンク文字](URL) を一時キーに退避
       text = text.replace(/\[(.*?)\]\((https?:\/\/[^\s)]+)\)/g, function (match, label, url) {
-        const placeholder = `___LINK_TOKEN_${linkList.length}___`;
-        linkList.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);
-        return placeholder;
+        const id = links.length;
+        links.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+        return `%%%LINK${id}%%%`;
       });
 
-      // 単独で書かれたURLを一時トークンに退避
+      // 単独URLを一時キーに退避
       text = text.replace(/(https?:\/\/[^\s<]+)/g, function (match, url) {
-        const placeholder = `___LINK_TOKEN_${linkList.length}___`;
-        linkList.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
-        return placeholder;
+        const id = links.length;
+        links.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+        return `%%%LINK${id}%%%`;
       });
-
-      // Markdownの装飾記号を除去
-      text = text.replace(/[*_#`|>]/g, '');
 
       // 改行を <br> に変換
       text = text.replace(/\n/g, '<br>');
 
-      // 一時トークンを安全な <a> タグに復元
-      linkList.forEach((linkHtml, index) => {
-        text = text.replace(`___LINK_TOKEN_${index}___`, linkHtml);
+      // 一時キーを <a> タグに復元
+      links.forEach((linkHtml, id) => {
+        text = text.replace(`%%%LINK${id}%%%`, linkHtml);
       });
 
       // 3. 日付の整形
