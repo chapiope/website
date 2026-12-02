@@ -9,7 +9,7 @@ function renderHeader() {
 
   const path = window.location.pathname;
   const is2027 = path.includes('/2027/') || path.includes('2027.html') || path.includes('blog2027');
-  const is2026 = path.includes('/2026/') || path.includes('2026.html');
+  const is2026 = path.includes('/2026/') || path.includes('2026.html') || path.includes('blog2026');
   const is2025 = path.includes('/2025/') || path.includes('2025.html');
   const is2024 = path.includes('/2024/') || path.includes('2024.html');
   const isNew = !is2027 && !is2026 && !is2025 && !is2024;
@@ -103,7 +103,7 @@ async function loadGitHubIssues() {
         subtitle = `<span>(${subtitleMatch[2]})</span>`;
       }
 
-      // 2. 本文（Markdown）のパースと各種メディアの抽出
+      // 2. 本文（Markdown）のパースと各種メディア・リンクの抽出
       const body = issue.body || '';
       const imgMatch = body.match(/!\[.*?\]\((.*?)\)/);
       const imageUrl = imgMatch ? imgMatch[1] : null;
@@ -111,16 +111,20 @@ async function loadGitHubIssues() {
       const iframeMatch = body.match(/<iframe.*?src=["'](.*?)["'].*?>.*?<\/iframe>/i);
       const iframeUrl = iframeMatch ? iframeMatch[1] : null;
 
-      let plainText = body
+      // 画像とiframeを除去した本文からリンクを生成
+      let formattedText = body
         .replace(/!\[.*?\]\(.*?\)/g, '')
         .replace(/<iframe.*?<\/iframe>/gi, '')
-        .replace(/\[(.*?)\]\((.*?)\)/g, '$1')
-        .replace(/[*_#`\-|>]/g, '')
+        // Markdown記法 [リンク文字](URL) を <a href="..."> に変換
+        .replace(/\[(.*?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+        // 通常のURLテキストを <a href="..."> に自動変換（既にaタグ内にあるものは除く）
+        .replace(/(^|[^">])(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>')
+        // Markdownの余分な記号を削除
+        .replace(/[*_#`|>]/g, '')
         .trim();
 
-      if (plainText.length > 150) {
-        plainText = plainText.substring(0, 150) + '...';
-      }
+      // 改行を <br> に変換
+      formattedText = formattedText.replace(/\n/g, '<br>');
 
       // 3. 日付の整形
       const createdAt = new Date(issue.created_at);
@@ -150,7 +154,7 @@ async function loadGitHubIssues() {
       article.innerHTML = `
         <h1>${displayTitle}${subtitle}</h1>
         ${mediaHtml}
-        <p>${plainText || '本文はありません。'}</p>
+        <p>${formattedText || '本文はありません。'}</p>
         <p class="date">${formattedDate}</p>
       `;
 
