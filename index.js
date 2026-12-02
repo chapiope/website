@@ -111,20 +111,39 @@ async function loadGitHubIssues() {
       const iframeMatch = body.match(/<iframe.*?src=["'](.*?)["'].*?>.*?<\/iframe>/i);
       const iframeUrl = iframeMatch ? iframeMatch[1] : null;
 
-      // 画像とiframeを除去した本文からリンクを生成
-      let formattedText = body
+      // 画像とiframeを本文から除去
+      let text = body
         .replace(/!\[.*?\]\(.*?\)/g, '')
         .replace(/<iframe.*?<\/iframe>/gi, '')
-        // Markdown記法 [リンク文字](URL) を <a href="..."> に変換
-        .replace(/\[(.*?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
-        // 通常のURLテキストを <a href="..."> に自動変換（既にaタグ内にあるものは除く）
-        .replace(/(^|[^">])(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>')
-        // Markdownの余分な記号を削除
-        .replace(/[*_#`|>]/g, '')
         .trim();
 
+      // リンクの二重置換・タグ破壊を防ぐためのプレースホルダー方式
+      const linkList = [];
+
+      // [リンク文字](URL) を一時トークンに退避
+      text = text.replace(/\[(.*?)\]\((https?:\/\/[^\s)]+)\)/g, function (match, label, url) {
+        const placeholder = `___LINK_TOKEN_${linkList.length}___`;
+        linkList.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+        return placeholder;
+      });
+
+      // 単独で書かれたURLを一時トークンに退避
+      text = text.replace(/(https?:\/\/[^\s<]+)/g, function (match, url) {
+        const placeholder = `___LINK_TOKEN_${linkList.length}___`;
+        linkList.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+        return placeholder;
+      });
+
+      // Markdownの装飾記号を除去
+      text = text.replace(/[*_#`|>]/g, '');
+
       // 改行を <br> に変換
-      formattedText = formattedText.replace(/\n/g, '<br>');
+      text = text.replace(/\n/g, '<br>');
+
+      // 一時トークンを安全な <a> タグに復元
+      linkList.forEach((linkHtml, index) => {
+        text = text.replace(`___LINK_TOKEN_${index}___`, linkHtml);
+      });
 
       // 3. 日付の整形
       const createdAt = new Date(issue.created_at);
@@ -154,7 +173,7 @@ async function loadGitHubIssues() {
       article.innerHTML = `
         <h1>${displayTitle}${subtitle}</h1>
         ${mediaHtml}
-        <p>${formattedText || '本文はありません。'}</p>
+        <p>${text || '本文はありません。'}</p>
         <p class="date">${formattedDate}</p>
       `;
 
