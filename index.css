@@ -288,6 +288,13 @@ opacity: .8;
     font-size: 20px;
 }
 
+/* PC版のポスト幅 */
+@media screen and (min-width: 681px) {
+    .post {
+        width: 60%;
+    }
+}
+
 @media screen and (max-width: 680px) {
 
   /* 1. 投稿カード自体の余白を少し狭めて、画面を広く使う */
