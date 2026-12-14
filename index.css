@@ -48,11 +48,6 @@ header p {
     padding-left: 25px;
 }
 
-.top {
-    text-align: center;
-    font-size: 35px;
-}
-
 /* メインの背景設定 */
 main {
     background-color: #FAFAFA;
@@ -146,64 +141,6 @@ main {
     opacity: 1;
 }
 
-/* フッターの設定 */
-footer {
-    letter-spacing: 0.1em;
-    background-color: #808080;
-    padding: 60px 25px 10px;
-    text-align: center;
-    height: 100px;
-}
-
-footer a:link,
-footer a:visited {
-    color: #000000;
-}
-
-.discribe {
-    display: flex;
-    margin-left: 50px;
-    margin-right: 50px;
-}
-
-.discribe a:link,
-.discribe a:visited {
-    color: #AAAAAA;
-}
-
-.btn-1 {
-    padding: 10px;
-    margin: auto;
-    font-size: 30px;
-}
-
-.btn-2 {
-    padding: 10px;
-    margin: auto;
-    font-size: 30px;
-}
-
-.sentence {
-    font-size: 15px;
-    padding-right: 30px;
-    padding-left: 30px;
-}
-
-.subsentence {
-    font-size: 10px;
-    padding-right: 30px;
-    padding-left: 30px;
-}
-
-.block {
-    margin: auto;
-}
-
-.btn:hover {
-    opacity: .8;
-}
-
-
 
 /* PC版のポスト幅 */
 @media screen and (min-width: 681px) {
@@ -221,26 +158,26 @@ footer a:visited {
     }
 
     /* 投稿カード自体の余白 */
-    .post {
+    .post, .post-opned{
         padding: 16px;
     }
 
     /* タイトルのサイズ調整 */
-    .post h1 {
+    .post, .post-opned h1 {
         font-size: 14px;
         line-height: 1.45;
         margin-bottom: 10px;
     }
 
     /* タイトルの中のサブタイトル */
-    .post h1 span {
+    .post, .post-opned h1 span {
         font-size: 12px;
         color: #666666;
         display: inline-block;
     }
 
     /* 本文のサイズ調整 */
-    .post p {
+    .post, .post-opned p {
         font-size: 12px;
         line-height: 1.75;
         color: #333333;
@@ -273,176 +210,3 @@ footer a:visited {
         font-size: 9px;
     }
 }
-
-/* 未使用クラス
-photo.htmlの設定
-.photo {
-    margin: auto;
-    padding-right: 20px;
-    padding-left: 20px;
-    padding-top: 20px;
-    width: 98%;
-    background-color: #FFFFFF;
-    box-shadow: #EFEFEF 3px 3px 10px;
-}
-
-.photo h1 {
-    padding: 10px;
-}
-
-.photo img {
-    margin-bottom: 100px;
-}
-
-クラフトのページ設定
-.picture {
-    width: 400px;
-    height: 400px;
-    padding: 10px;
-    object-fit: contain;
-    background-color: #FFFFFF;
-    box-shadow: #EFEFEF 3px 3px 10px;
-    border-radius: 10px;
-}
-
-.card {
-    display: inline;
-}
-
-.grid {
-    text-align: center;
-    padding-left: 0px;
-}
-
-.image-list {
-    display: flex;
-    justify-content: center;
-}
-
-.overlay-card {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.6);
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
-}
-
-.overlay-card.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.modalcard-1, .modalcard-2, .modalcard-3,
-.modalcard-4, .modalcard-5, .modalcard-6,
-.modalcard-7, .modalcard-8, .modalcard-9 {
-    max-width: 1000px;
-    width: 80%;
-    margin: 20px;
-    padding: 15px 20px;
-    border-radius: 10px;
-    text-align: center;
-    background: #fff;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
-}
-
-.modalcard-1.active, .modalcard-2.active,
-.modalcard-3.active, .modalcard-4.active,
-.modalcard-5.active, .modalcard-6.active,
-.modalcard-7.active, .modalcard-8.active,
-.modalcard-9.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.modal-title {
-    font-size: 50px;
-}
-
-オーバーレイ
-.overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.6);
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
-}
-
-activeクラスのついたオーバーレイ
-.overlay.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-モーダルウィンドウ
-.modal-1 {
-    max-width: 1000px;
-    width: 90%;
-    padding: 15px 20px;
-    background: #fff;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
-}
-
-activeクラスのついたモーダルウィンドウ
-.modal-1.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-モーダルウィンドウ内の閉じるボタン
-.modal-1 .close-1 {
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    cursor: pointer;
-    font-size: 20px;
-}
-
-.modal-2 {
-    max-width: 1000px;
-    width: 90%;
-    padding: 15px 20px;
-    background: #fff;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
-}
-
-activeクラスのついたモーダルウィンドウ
-.modal-2.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-モーダルウィンドウ内の閉じるボタン
-.modal-2 .close-2 {
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    cursor: pointer;
-    font-size: 20px;
-}
-*/
