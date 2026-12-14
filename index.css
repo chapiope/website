@@ -227,35 +227,35 @@ footer a:visited {
 
     /* タイトルのサイズ調整 */
     .post h1 {
-        font-size: 19px;
+        font-size: 14px;
         line-height: 1.45;
         margin-bottom: 10px;
     }
 
     /* タイトルの中のサブタイトル */
     .post h1 span {
-        font-size: 13px;
+        font-size: 12px;
         color: #666666;
         display: inline-block;
     }
 
     /* 本文のサイズ調整 */
     .post p {
-        font-size: 14.5px;
+        font-size: 12px;
         line-height: 1.75;
         color: #333333;
     }
 
     /* 日付のサイズ調整 */
     .post p.date {
-        font-size: 11px;
+        font-size: 8px;
         color: #888888;
-        margin-top: 12px;
+        margin-top: 8px;
     }
 
     /* SP版のポスト幅 */
     .post, .post-opned {
-        width: 95%;
+        width: 90%;
     }
 
     header {
