@@ -1,4 +1,5 @@
-* { /*全てに適用*/
+
+* {
     font-family: "Noto Sans JP";
     text-decoration: none;
 }
@@ -19,29 +20,32 @@ header {
     font-size: 25px;
     letter-spacing: 0.1em;
     padding: 1px;
-    a:link { color: #AAAAAA; }
-    a:visited { color: #AAAAAA; }
+}
+
+header a:link,
+header a:visited {
+    color: #AAAAAA;
 }
 
 header li {
     list-style-type: none;
     float: left;
     margin-left: 50px;
-    font-size: 75%; 
+    font-size: 18px;
 }
 
 ul {
     padding: 0;
 }
 
-.selected  {
-    a:visited { color: #222222; }
+.selected a:visited {
+    color: #222222;
 }
 
-header p {   
+header p {
     padding-top: 0.5px;
     font-weight: 900;
-    padding-left: 25px;    
+    padding-left: 25px;
 }
 
 .top {
@@ -59,16 +63,17 @@ main {
 .post {
     margin: auto;
     margin-bottom: 30px;
-    padding: 1px;
-    padding-right: 20px;
-    padding-left: 20px;
-    width: 90%;
+    padding: 1px 20px;
+    width: 95%;
     background-color: #FFFFFF;
     color: #222222;
     box-shadow: #EFEFEF 3px 3px 10px;
     border-radius: 10px;
-    a:link { color: #6034ff; }
-    a:visited { color: #6034ff; }
+}
+
+.post a:link,
+.post a:visited {
+    color: #6034ff;
 }
 
 .post h1 {
@@ -84,16 +89,17 @@ main {
 .post-opned {
     margin: auto;
     margin-bottom: 30px;
-    padding: 1px;
-    padding-right: 30px;
-    padding-left: 30px;
+    padding: 1px 30px;
     width: 95%;
     background-color: #FFFFFF;
     color: #222222;
     box-shadow: #EFEFEF 3px 3px 10px;
     border-radius: 10px;
-    a:link { color: #6034ff; }
-    a:visited { color: #6034ff; }
+}
+
+.post-opned a:link,
+.post-opned a:visited {
+    color: #6034ff;
 }
 
 .post-opned h1 {
@@ -112,11 +118,7 @@ main {
     margin-bottom: 2em;
 }
 
-
-
-
-
-/*フェードインアウト*/
+/* フェードインアウト */
 .post-out {
     transition: 1s;
     opacity: 0;
@@ -148,22 +150,25 @@ main {
 footer {
     letter-spacing: 0.1em;
     background-color: #808080;
-    padding-left: 25px;
-    padding-right: 25px;
-    padding-top: 10px;
+    padding: 60px 25px 10px;
     text-align: center;
     height: 100px;
-    padding-top: 60px;
-    a:link { color: #000000; }
-    a:visited { color: #000000; }
+}
+
+footer a:link,
+footer a:visited {
+    color: #000000;
 }
 
 .discribe {
     display: flex;
     margin-left: 50px;
     margin-right: 50px;
-    a:link { color: #AAAAAA; }
-    a:visited { color: #AAAAAA; }
+}
+
+.discribe a:link,
+.discribe a:visited {
+    color: #AAAAAA;
 }
 
 .btn-1 {
@@ -195,98 +200,9 @@ footer {
 }
 
 .btn:hover {
-opacity: .8;
+    opacity: .8;
 }
 
-/* オーバーレイ */
-.overlay {
-    /* 位置を固定 */
-    position: fixed;
-    top: 0;
-    left: 0;
-    /* 画面いっぱいに広がるようにする */
-    width: 100%;
-    height: 100vh;
-    /* rgbaを使って60%の黒いオーバーレイにする */
-    background: rgba(0, 0, 0, 0.6);  
-    /* デフォルトでは見えないようにする */
-    opacity: 0;
-    visibility: hidden;
-    /* 表示する際の変化の所要時間 */
-    transition: .3s;
-}
-
-/* activeクラスのついたオーバーレイ */
-.overlay.active {
-    /* activeクラスがついたときにオーバーレイを表示する */
-    opacity: 1;
-    visibility: visible;
-    }
-
-/* モーダルウィンドウ */
-.modal-1 {
-    max-width: 1000px;
-    width: 90%;
-    padding: 15px 20px;
-    background: #fff;
-    /* 位置の調整(真ん中に表示) */
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    /* デフォルトでは非表示にしておく */
-    opacity: 0;
-    visibility: hidden;
-    /* 表示の変化にかかる時間 */
-    transition: .3s;
-}
-
-/* activeクラスのついたモーダルウィンドウ */
-.modal-1.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* モーダルウィンドウ内の閉じるボタン */
-.modal-1 .close-1 {
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    cursor: pointer;
-    font-size: 20px;
-}
-
-.modal-2 {
-    max-width: 1000px;
-    width: 90%;
-    padding: 15px 20px;
-    background: #fff;
-    /* 位置の調整(真ん中に表示) */
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    /* デフォルトでは非表示にしておく */
-    opacity: 0;
-    visibility: hidden;
-    /* 表示の変化にかかる時間 */
-    transition: .3s;
-}
-
-/* activeクラスのついたモーダルウィンドウ */
-.modal-2.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* モーダルウィンドウ内の閉じるボタン */
-.modal-2 .close-2 {
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    cursor: pointer;
-    font-size: 20px;
-}
 
 
 /* PC版のポスト幅 */
@@ -296,40 +212,66 @@ opacity: .8;
     }
 }
 
+/* SP版の設定 */
 @media screen and (max-width: 680px) {
 
-  /* 1. 投稿カード自体の余白を少し狭めて、画面を広く使う */
-  .post {
-    padding: 16px; /* 元の20pxから16pxに縮小 */
-  }
+    /* メインの余白 */
+    main {
+        padding: 25px 15px;
+    }
 
-  /* 2. タイトルのサイズ調整 */
-  .post h1 {
-    font-size: 19px;     /* スマホで1行に収まりやすい絶妙なサイズ */
-    line-height: 1.45;   /* 2行にまたがった時も重ならない行高 */
-    margin-bottom: 10px; /* 画像や本文との隙間を程よく空ける */
-  }
+    /* 投稿カード自体の余白 */
+    .post {
+        padding: 16px;
+    }
 
-  /* タイトルの中のサブタイトル (カッコ内の文字) */
-  .post h1 span {
-    font-size: 13px;     /* サブタイトルを少し控えめな大きさに */
-    color: #666666;      /* 少しだけ薄くしてコントラストをつける */
-    display: inline-block; /* 必要に応じて改行されやすくする */
-  }
+    /* タイトルのサイズ調整 */
+    .post h1 {
+        font-size: 19px;
+        line-height: 1.45;
+        margin-bottom: 10px;
+    }
 
-  /* 3. 本文のサイズ調整 */
-  .post p {
-    font-size: 14.5px;   /* スマホの画面で最も可読性が高いサイズ */
-    line-height: 1.75;   /* 行間を広めに取って、文字が詰まって見えないように */
-    color: #333333;      /* 真っ黒(#000)より、少しだけ優しい黒に */
-  }
+    /* タイトルの中のサブタイトル */
+    .post h1 span {
+        font-size: 13px;
+        color: #666666;
+        display: inline-block;
+    }
 
-  /* 4. 日付のサイズ調整 */
-  .post p.date {
-    font-size: 11px;     /* 日付は小さく控えめに */
-    color: #888888;      /* 薄いグレーにして目立たせない */
-    margin-top: 12px;    /* 本文との間に少し余白を作る */
-  }
+    /* 本文のサイズ調整 */
+    .post p {
+        font-size: 14.5px;
+        line-height: 1.75;
+        color: #333333;
+    }
+
+    /* 日付のサイズ調整 */
+    .post p.date {
+        font-size: 11px;
+        color: #888888;
+        margin-top: 12px;
+    }
+
+    /* SP版のポスト幅 */
+    .post, .post-opned {
+        width: 95%;
+    }
+
+    header {
+        display: flex;
+        align-items: center;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        padding: 1px;
+    }
+
+    header li {
+        list-style-type: none;
+        float: left;
+        margin-left: 10px;
+        font-size: 9px;
+    }
 }
 
 /* 未使用クラス
@@ -374,7 +316,7 @@ photo.htmlの設定
 
 .image-list {
     display: flex;
-    justify-content: center; 
+    justify-content: center;
 }
 
 .overlay-card {
@@ -383,11 +325,12 @@ photo.htmlの設定
     left: 0;
     width: 100%;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.6); 
+    background: rgba(0, 0, 0, 0.6);
     opacity: 0;
     visibility: hidden;
     transition: .3s;
 }
+
 .overlay-card.active {
     opacity: 1;
     visibility: visible;
@@ -411,6 +354,7 @@ photo.htmlの設定
     visibility: hidden;
     transition: .3s;
 }
+
 .modalcard-1.active, .modalcard-2.active,
 .modalcard-3.active, .modalcard-4.active,
 .modalcard-5.active, .modalcard-6.active,
@@ -422,5 +366,83 @@ photo.htmlの設定
 
 .modal-title {
     font-size: 50px;
+}
+
+オーバーレイ
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+activeクラスのついたオーバーレイ
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+モーダルウィンドウ
+.modal-1 {
+    max-width: 1000px;
+    width: 90%;
+    padding: 15px 20px;
+    background: #fff;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+activeクラスのついたモーダルウィンドウ
+.modal-1.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+モーダルウィンドウ内の閉じるボタン
+.modal-1 .close-1 {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.modal-2 {
+    max-width: 1000px;
+    width: 90%;
+    padding: 15px 20px;
+    background: #fff;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+activeクラスのついたモーダルウィンドウ
+.modal-2.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+モーダルウィンドウ内の閉じるボタン
+.modal-2 .close-2 {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 20px;
 }
 */
