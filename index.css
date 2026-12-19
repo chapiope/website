@@ -23,6 +23,11 @@ ul {
     padding: 0;
 }
 
+hr {
+    border: none;
+    border-top: 1px solid #d3d3d3;
+}
+
 /* ヘッダー */
 header {
     display: flex;
