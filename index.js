@@ -173,7 +173,7 @@ async function loadGitHubIssues() {
       article.innerHTML = `
         <h1>${displayTitle}${subtitle}</h1>
         ${mediaHtml}
-        <p>${text || '本文はありません。'}</p>
+        ${text ? `<p>${text}</p>` : ''}
         <p class="date">${formattedDate}</p>
       `;
 
